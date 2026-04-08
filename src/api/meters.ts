@@ -1,6 +1,6 @@
 import { MeterResponse } from '@/types/meter';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL = '/api';
 
 export const fetchMeters = async (
   page: number,
