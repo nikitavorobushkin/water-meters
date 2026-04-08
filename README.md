@@ -4,7 +4,7 @@
 
 ## 🌐 Демо
 
-[Ссылка на GitHub Pages](https://nikitavorobushkin.github.io/water-meters)
+[Ссылка на Netlify](https://water-meters.netlify.app/)
 
 ## 📋 Функциональность
 
@@ -30,7 +30,6 @@
 ### Инструменты
 - **ESLint** - линтинг кода
 - **Prettier** - форматирование кода (согласно конфигу в ТЗ)
-- **gh-pages** - деплой на GitHub Pages
 
 ### API Endpoints
 - `GET /test/meters/` - получение списка счетчиков
@@ -65,9 +64,4 @@ npm run dev
 #### Сборка
 ```bash
 npm run build
-```
-
-#### Деплой на GitHub Pages
-```bash
-npm run deploy
 ```
