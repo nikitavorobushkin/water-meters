@@ -1,11 +1,13 @@
 import { AreaDTO } from '@/types/area';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 const cache = new Map<string, AreaDTO>();
 
 export const fetchArea = async (id: string): Promise<AreaDTO> => {
   if (cache.has(id)) return cache.get(id)!;
 
-  const res = await fetch(`/api/test/areas/?id=${id}`);
+  const res = await fetch(`${API_BASE_URL}/test/areas/?id=${id}`);
   const data = await res.json();
   const area = data.results[0]; // приходит только один
   cache.set(id, area);

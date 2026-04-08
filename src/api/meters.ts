@@ -1,29 +1,22 @@
 import { MeterResponse } from '@/types/meter';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 export const fetchMeters = async (
   page: number,
   limit = 20
 ): Promise<MeterResponse> => {
   const offset = (page - 1) * limit;
-  const res = await fetch(`/api/test/meters/?limit=${limit}&offset=${offset}`);
+  const res = await fetch(
+    `${API_BASE_URL}/test/meters/?limit=${limit}&offset=${offset}`
+  );
   if (!res.ok) throw new Error('Ошибка сети');
 
   return await res.json();
 };
 
-export const fetchNextMeters = async (
-  offset: number,
-  limit = 1
-): Promise<MeterResponse> => {
-  // Для догрузки после удаления
-  const res = await fetch(`/api/test/meters/?limit=${limit}&offset=${offset}`);
-  if (!res.ok) throw new Error('Ошибка сети при подгрузке следующего');
-
-  return await res.json();
-};
-
 export const deleteMeter = async (id: string) => {
-  const res = await fetch(`/api/test/meters/${id}/`, {
+  const res = await fetch(`${API_BASE_URL}/test/meters/${id}/`, {
     method: 'DELETE',
   });
 
