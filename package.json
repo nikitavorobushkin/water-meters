@@ -1,8 +1,8 @@
 {
-  "homepage": "https://<ваш-username>.github.io/<название-репозитория>",
   "name": "water-meters",
   "private": true,
   "version": "0.0.0",
+  "homepage": "https://nikitavorobushkin.github.io/water-meters",
   "type": "module",
   "scripts": {
     "dev": "vite",
